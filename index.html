@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="de" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0F172A">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Leo Bruni">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="format-detection" content="telephone=no">
+
+<title>Leo Bruni · bruni media</title>
+<meta name="description" content="Founder & Performance Director · bruni media — Social Media Marketing Agency · Hamburg">
+<meta name="author" content="Leo Bruni">
+<meta name="keywords" content="Social Media, Marketing, TikTok, Instagram, Hamburg, bruni media">
+
+<!-- Open Graph -->
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Leo Bruni · bruni media">
+<meta property="og:description" content="Founder & Performance Director · Social Media Marketing Agency Hamburg">
+<meta property="og:site_name" content="bruni media">
+<meta property="og:locale" content="de_DE">
+
+<!-- PWA Manifest — inline, keine externe Datei -->
+<link rel="manifest" href="data:application/json;charset=utf-8,%7B%22name%22%3A%22Leo%20Bruni%20%C2%B7%20bruni%20media%22%2C%22short_name%22%3A%22bruni%20media%22%2C%22description%22%3A%22Digitale%20Visitenkarte%22%2C%22start_url%22%3A%22%2F%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%230F172A%22%2C%22theme_color%22%3A%22%230F172A%22%7D">
+
+<!-- Favicon — inline SVG, keine externe Datei -->
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230F172A'/><text x='9' y='24' font-family='Inter,Helvetica,sans-serif' font-weight='700' font-size='20' fill='%23E5E4E2'>b</text><circle cx='26' cy='23' r='3' fill='%23D4AF37'/></svg>">
+<link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'><rect width='180' height='180' rx='36' fill='%230F172A'/><text x='48' y='138' font-family='Inter,Helvetica,sans-serif' font-weight='700' font-size='118' fill='%23E5E4E2'>b</text><circle cx='152' cy='130' r='18' fill='%23D4AF37'/></svg>">
+
+<!-- Fonts — einzige externe Abhängigkeit (Internet nötig) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0F172A;--bg2:#1A2238;--bg3:#252D45;
+  --surface:#303852;--surface2:#3B435F;
+  --border:rgba(229,228,226,.08);--border2:rgba(229,228,226,.14);
+  --gold:#D4AF37;--gold-l:#E4C96A;--gold-d:#B8962C;
+  --gold-glow:rgba(212,175,55,.16);
+  --text:#E5E4E2;--text-dim:rgba(229,228,226,.55);--text-xs:rgba(229,228,226,.30);
+  --font:'Inter','Helvetica Neue',Helvetica,sans-serif;
+  --ease:cubic-bezier(.16,1,.3,1);--ease2:cubic-bezier(.4,0,.2,1);
+  --r:16px;--r-sm:10px;
+}
+html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased;font-size:16px}
+body{background:var(--bg);color:var(--text);font-family:var(--font);font-weight:300;line-height:1.6;min-height:100vh;min-height:100dvh;overflow-x:hidden;padding-bottom:env(safe-area-inset-bottom)}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+button{font-family:var(--font);cursor:pointer}
+::selection{background:var(--gold);color:#000}
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--surface2);border-radius:2px}
+
+.card-wrap{max-width:480px;margin:0 auto;padding:0 0 48px;position:relative}
+
+/* HERO */
+.hero{position:relative;padding:56px 28px 40px;text-align:center;overflow:hidden}
+.hero::before{content:'';position:absolute;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,rgba(212,175,55,.08) 0%,transparent 70%);top:-80px;left:50%;transform:translateX(-50%);pointer-events:none}
+.logo-wrap{width:auto;height:auto;border-radius:14px;background:var(--bg3);border:1px solid var(--border2);margin:0 auto 28px;display:inline-flex;flex-direction:column;align-items:flex-start;justify-content:center;overflow:visible;position:relative;padding:16px 22px;animation:logoReveal .8s var(--ease) .1s both;transition:transform .3s var(--ease),box-shadow .3s}
+.logo-wrap:hover{transform:scale(1.04) translateY(-2px);box-shadow:0 12px 40px rgba(212,175,55,.15)}
+@keyframes logoReveal{from{opacity:0;transform:translateY(-16px) scale(.9)}to{opacity:1;transform:translateY(0) scale(1)}}
+.hero-name{font-size:2rem;font-weight:600;letter-spacing:-0.5px;line-height:1.2;margin-bottom:6px;animation:fadeUp .7s var(--ease) .25s both}
+.hero-title{font-size:.88rem;font-weight:400;color:var(--text-dim);letter-spacing:.5px;margin-bottom:4px;animation:fadeUp .7s var(--ease) .35s both}
+.hero-company{display:inline-flex;align-items:center;gap:6px;font-size:.78rem;font-weight:500;color:var(--gold);letter-spacing:1.5px;text-transform:uppercase;margin-top:8px;animation:fadeUp .7s var(--ease) .45s both}
+.hero-company::before,.hero-company::after{content:'';flex:1;height:1px;background:linear-gradient(to right,transparent,var(--gold-glow));width:24px}
+.hero-company::after{background:linear-gradient(to left,transparent,var(--gold-glow))}
+
+/* BADGES */
+.nfc-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(212,175,55,.08);border:1px solid rgba(212,175,55,.2);padding:6px 14px;border-radius:999px;font-size:.68rem;font-weight:500;color:var(--gold);letter-spacing:1px;text-transform:uppercase;margin:4px 28px}
+.nfc-dot{width:6px;height:6px;border-radius:50%;background:var(--gold);animation:pulse 2s ease infinite}
+.avail-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(15,138,91,.12);border:1px solid rgba(15,138,91,.3);padding:8px 16px;border-radius:999px;font-size:.72rem;font-weight:600;color:#3ecf8e;letter-spacing:.8px;text-transform:uppercase;margin:0 28px 4px}
+.avail-dot{width:7px;height:7px;border-radius:50%;background:#3ecf8e;animation:pulse 2s ease infinite;flex-shrink:0}
+@keyframes pulse{0%,100%{opacity:1;box-shadow:0 0 0 0 currentColor}50%{opacity:.6;box-shadow:0 0 0 6px transparent}}
+
+/* ACTION BUTTONS */
+.action-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:0 28px;margin-bottom:8px;animation:fadeUp .7s var(--ease) .55s both}
+.action-btn{display:flex;flex-direction:column;align-items:center;gap:6px;padding:16px 8px;border-radius:var(--r-sm);background:var(--bg3);border:1px solid var(--border);transition:all .25s var(--ease);-webkit-tap-highlight-color:transparent}
+.action-btn:hover,.action-btn:active{background:var(--surface);border-color:var(--border2);transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.action-icon{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;background:var(--surface);transition:background .2s}
+.action-btn:hover .action-icon{background:var(--gold-glow)}
+.action-label{font-size:.68rem;font-weight:500;color:var(--text-dim);letter-spacing:.5px}
+
+/* SAVE BUTTON */
+.save-btn-wrap{padding:16px 28px;animation:fadeUp .7s var(--ease) .65s both}
+.save-btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:15px 24px;background:linear-gradient(135deg,var(--gold-d),var(--gold),var(--gold-l));background-size:200% auto;border:none;border-radius:var(--r);color:#0a0a0a;font-size:.9rem;font-weight:600;letter-spacing:.3px;transition:background-position .4s var(--ease),transform .2s,box-shadow .2s;-webkit-tap-highlight-color:transparent;position:relative;overflow:hidden}
+.save-btn::before{content:'';position:absolute;inset:0;background:rgba(255,255,255,.12);opacity:0;transition:opacity .2s}
+.save-btn:hover::before{opacity:1}
+.save-btn:hover{background-position:right center;transform:translateY(-2px);box-shadow:0 12px 32px rgba(212,175,55,.3)}
+.save-btn:active{transform:translateY(0)}
+
+/* LEAD MAGNET */
+.lead-btn-wrap{padding:0 28px 8px}
+.lead-btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:13px 24px;background:transparent;border:1px solid rgba(212,175,55,.4);border-radius:var(--r);color:var(--gold);font-size:.88rem;font-weight:500;letter-spacing:.3px;transition:all .25s var(--ease);-webkit-tap-highlight-color:transparent}
+.lead-btn:hover{background:var(--gold-glow);border-color:var(--gold);transform:translateY(-2px)}
+
+/* SECTIONS */
+.section{margin:8px 28px;background:var(--bg3);border:1px solid var(--border);border-radius:var(--r);overflow:hidden}
+.section-header{display:flex;align-items:center;justify-content:space-between;padding:18px 20px 16px;border-bottom:1px solid var(--border)}
+.section-label{font-size:.65rem;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;color:var(--gold)}
+.section-content{padding:20px}
+
+/* CONTACT */
+.contact-list{list-style:none;display:flex;flex-direction:column;gap:0}
+.contact-item{display:flex;align-items:center;gap:14px;padding:13px 0;border-bottom:1px solid rgba(255,255,255,.05);transition:background .2s;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.contact-item:last-child{border:none;padding-bottom:0}
+.contact-item:first-child{padding-top:0}
+.contact-item:hover .contact-value{color:var(--gold)}
+.ci-icon{width:36px;height:36px;border-radius:9px;background:var(--surface);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:.95rem;flex-shrink:0;transition:background .2s,border-color .2s}
+.contact-item:hover .ci-icon{background:var(--gold-glow);border-color:rgba(212,175,55,.3)}
+.contact-text{flex:1;min-width:0}
+.contact-label{font-size:.62rem;font-weight:500;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-xs);margin-bottom:2px}
+.contact-value{font-size:.9rem;font-weight:400;color:var(--text-dim);transition:color .2s;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ci-arrow{font-size:.7rem;color:var(--text-xs)}
+
+/* STATS */
+.stats-row{display:grid;grid-template-columns:repeat(3,1fr);gap:0;background:var(--border)}
+.stat-cell{background:var(--bg3);padding:20px 14px;text-align:center}
+.stat-num{font-size:1.4rem;font-weight:600;color:var(--gold);letter-spacing:-0.5px;line-height:1;margin-bottom:4px}
+.stat-lbl{font-size:.62rem;font-weight:500;color:var(--text-xs);letter-spacing:1.5px;text-transform:uppercase;line-height:1.4}
+
+/* BIO */
+.bio-text{font-size:.9rem;font-weight:300;color:var(--text-dim);line-height:1.75}
+.bio-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
+.bio-tag{background:var(--surface);border:1px solid var(--border);padding:4px 12px;border-radius:999px;font-size:.68rem;font-weight:500;color:var(--text-dim);letter-spacing:.5px}
+
+/* SERVICES ACCORDION */
+.services-accordion{display:flex;flex-direction:column;gap:6px}
+.acc-item{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-sm);overflow:hidden;transition:border-color .2s}
+.acc-item.open{border-color:rgba(212,175,55,.3)}
+.acc-toggle{display:flex;align-items:center;justify-content:space-between;width:100%;padding:13px 16px;background:transparent;border:none;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;gap:10px}
+.acc-toggle-left{display:flex;align-items:center;gap:10px}
+.acc-icon{width:32px;height:32px;border-radius:8px;background:var(--gold-glow);border:1px solid rgba(212,175,55,.2);display:flex;align-items:center;justify-content:center;font-size:.9rem;flex-shrink:0}
+.acc-title{font-size:.82rem;font-weight:600;color:var(--text);letter-spacing:.2px}
+.acc-count{font-size:.62rem;color:var(--text-xs);letter-spacing:.5px}
+.acc-arrow{font-size:.75rem;color:var(--gold);opacity:.7;transition:transform .3s var(--ease);flex-shrink:0}
+.acc-item.open .acc-arrow{transform:rotate(90deg)}
+.acc-body{max-height:0;overflow:hidden;transition:max-height .4s var(--ease)}
+.acc-item.open .acc-body{max-height:500px}
+.service-list-inner{list-style:none;padding:0 16px 14px;display:flex;flex-direction:column;gap:0;border-top:1px solid var(--border)}
+.service-item{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.04)}
+.service-item:last-child{border:none;padding-bottom:0}
+.service-item:first-child{padding-top:10px}
+.service-dot{width:5px;height:5px;border-radius:50%;background:var(--gold);flex-shrink:0;opacity:.7}
+.service-name{font-size:.83rem;font-weight:400;color:var(--text-dim)}
+
+/* SOCIAL */
+.social-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.social-btn{display:flex;align-items:center;gap:10px;padding:13px 14px;border-radius:var(--r-sm);background:var(--surface);border:1px solid var(--border);transition:all .22s var(--ease);-webkit-tap-highlight-color:transparent}
+.social-btn:hover{border-color:var(--border2);background:var(--surface2);transform:translateY(-2px)}
+.social-icon{width:34px;height:34px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:.95rem;flex-shrink:0}
+.social-info{min-width:0}
+.social-platform{font-size:.65rem;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-xs)}
+.social-handle{font-size:.82rem;font-weight:400;color:var(--text-dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.si-tiktok{background:#010101}.si-ig{background:linear-gradient(135deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888)}
+.si-li{background:#0077b5}.si-yt{background:#FF0000}.si-x{background:#000}
+.si-xing{background:#006567}.si-vimeo{background:#1ab7ea}.si-pinterest{background:#e60023}
+.si-threads{background:#101010}.si-behance{background:#1769ff}.si-discord{background:#5865f2}
+
+/* PORTFOLIO */
+.portfolio-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.portfolio-item{aspect-ratio:1;border-radius:8px;overflow:hidden;background:var(--surface);position:relative;cursor:pointer;transition:transform .25s var(--ease),box-shadow .25s;-webkit-tap-highlight-color:transparent}
+.portfolio-item:hover{transform:scale(1.03);box-shadow:0 8px 24px rgba(0,0,0,.5)}
+.portfolio-placeholder{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:var(--text-xs);font-size:.6rem;letter-spacing:1px;text-transform:uppercase}
+.portfolio-placeholder .pp-icon{font-size:1.4rem;opacity:.4}
+.port-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.7),transparent 60%);opacity:0;transition:opacity .25s;display:flex;align-items:flex-end;padding:8px}
+.portfolio-item:hover .port-overlay{opacity:1}
+.port-overlay-text{font-size:.62rem;color:rgba(255,255,255,.8);font-weight:500}
+
+/* PARTNER BADGES */
+.badges-grid{display:flex;flex-wrap:wrap;gap:8px}
+.partner-badge{display:flex;align-items:center;gap:7px;background:var(--surface);border:1px solid var(--border);padding:8px 12px;border-radius:var(--r-sm);font-size:.68rem;font-weight:600;color:var(--text-dim);letter-spacing:.5px;text-transform:uppercase;flex:1;min-width:120px}
+.pb-icon{font-size:1rem;flex-shrink:0}
+.pb-dot{width:6px;height:6px;border-radius:50%;background:var(--gold);margin-left:auto;opacity:.7;flex-shrink:0}
+
+/* TESTIMONIALS */
+.testimonial-list{display:flex;flex-direction:column;gap:12px}
+.testimonial-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-sm);padding:16px;position:relative}
+.testimonial-card::before{content:'❝';position:absolute;top:10px;right:14px;font-size:1.8rem;color:var(--gold);opacity:.25;line-height:1}
+.testimonial-text{font-size:.85rem;font-weight:300;color:var(--text-dim);line-height:1.7;margin-bottom:12px;font-style:italic}
+.testimonial-author{display:flex;align-items:center;gap:10px}
+.ta-avatar{width:32px;height:32px;border-radius:50%;background:var(--gold-glow);border:1px solid rgba(212,175,55,.3);display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:700;color:var(--gold);flex-shrink:0}
+.ta-name{font-size:.78rem;font-weight:600;color:var(--text)}
+.ta-role{font-size:.65rem;color:var(--text-xs);letter-spacing:.5px;text-transform:uppercase}
+
+/* PRICING */
+.pricing-list{display:flex;flex-direction:column;gap:8px}
+.pricing-card{display:flex;align-items:center;justify-content:space-between;background:var(--surface);border:1px solid var(--border);border-radius:var(--r-sm);padding:14px 16px;transition:all .22s var(--ease);-webkit-tap-highlight-color:transparent;cursor:pointer}
+.pricing-card:hover{border-color:rgba(212,175,55,.3);background:var(--surface2)}
+.pricing-card.featured{border-color:rgba(212,175,55,.4);background:rgba(212,175,55,.05)}
+.pricing-card.featured .pc-name{color:var(--gold)}
+.pc-left{display:flex;flex-direction:column;gap:3px}
+.pc-label{font-size:.6rem;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--text-xs)}
+.pc-name{font-size:.92rem;font-weight:600;color:var(--text)}
+.pc-desc{font-size:.72rem;color:var(--text-dim);margin-top:2px}
+.pc-right{text-align:right;flex-shrink:0}
+.pc-price{font-size:.95rem;font-weight:700;color:var(--gold)}
+.pc-period{font-size:.62rem;color:var(--text-xs);letter-spacing:.5px}
+.pc-popular{font-size:.58rem;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold);background:var(--gold-glow);border:1px solid rgba(212,175,55,.3);padding:2px 7px;border-radius:999px;margin-bottom:4px;display:inline-block}
+
+/* BOOKING */
+.booking-wrap{margin:8px 28px}
+.booking-btn{display:flex;align-items:center;justify-content:space-between;width:100%;padding:18px 20px;background:var(--bg3);border:1px solid var(--border);border-radius:var(--r);transition:all .25s var(--ease);-webkit-tap-highlight-color:transparent}
+.booking-btn:hover{border-color:rgba(212,175,55,.35);background:rgba(212,175,55,.04);transform:translateY(-2px);box-shadow:0 8px 28px rgba(0,0,0,.35)}
+.booking-left{display:flex;align-items:center;gap:14px}
+.booking-icon{width:44px;height:44px;border-radius:12px;background:rgba(212,175,55,.1);border:1px solid rgba(212,175,55,.2);display:flex;align-items:center;justify-content:center;font-size:1.2rem}
+.booking-text-label{font-size:.62rem;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:2px}
+.booking-text-title{font-size:.92rem;font-weight:500;color:var(--text)}
+.booking-arrow{font-size:.85rem;color:var(--gold);opacity:.7}
+
+/* WALLET & SHARE */
+.wallet-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 28px;margin:8px 0}
+.wallet-btn{display:flex;align-items:center;justify-content:center;gap:8px;padding:13px 16px;border-radius:var(--r-sm);font-size:.8rem;font-weight:600;letter-spacing:.3px;transition:all .22s var(--ease);border:none;-webkit-tap-highlight-color:transparent}
+.wallet-apple{background:#000;color:#fff;border:1px solid rgba(255,255,255,.15)}
+.wallet-apple:hover{background:#111;transform:translateY(-2px)}
+.wallet-google{background:#fff;color:#000;border:1px solid rgba(0,0,0,.12)}
+.wallet-google:hover{background:#f5f5f5;transform:translateY(-2px)}
+.share-row{display:flex;gap:10px;padding:0 28px;margin:8px 0}
+.share-btn{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;padding:13px;border-radius:var(--r-sm);background:var(--bg3);border:1px solid var(--border);font-size:.8rem;font-weight:500;color:var(--text-dim);transition:all .2s;-webkit-tap-highlight-color:transparent}
+.share-btn:hover{border-color:var(--border2);color:var(--text);background:var(--surface)}
+
+/* QR */
+.qr-box{display:flex;flex-direction:column;align-items:center;gap:10px;padding:24px}
+.qr-frame{width:160px;height:160px;border-radius:12px;background:var(--surface);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.qr-frame canvas{width:140px;height:140px}
+.qr-url{font-size:.72rem;color:var(--text-xs);font-family:monospace}
+.qr-note{font-size:.68rem;color:var(--text-xs);text-align:center;letter-spacing:.5px}
+
+/* FOOTER */
+.card-footer{padding:28px 28px 16px;text-align:center}
+.footer-brand{font-size:.8rem;font-weight:500;color:var(--gold);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:6px}
+.footer-tagline{font-size:.72rem;color:var(--text-xs);font-style:italic;margin-bottom:16px}
+.footer-legal{display:flex;justify-content:center;gap:16px;flex-wrap:wrap}
+.footer-legal a{font-size:.65rem;color:var(--text-xs);letter-spacing:1px;text-transform:uppercase;transition:color .2s}
+.footer-legal a:hover{color:var(--text-dim)}
+
+/* ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .65s var(--ease),transform .65s var(--ease)}
+.reveal.visible{opacity:1;transform:none}
+.reveal-d1{transition-delay:.08s}.reveal-d2{transition-delay:.16s}
+.reveal-d3{transition-delay:.24s}.reveal-d4{transition-delay:.32s}
+
+/* TOAST */
+.toast{position:fixed;bottom:calc(28px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%) translateY(16px);background:var(--surface2);border:1px solid var(--border2);padding:11px 22px;border-radius:999px;font-size:.82rem;font-weight:500;color:var(--text);z-index:9000;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s var(--ease);white-space:nowrap}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+@media(max-width:360px){.hero-name{font-size:1.7rem}.action-row{gap:8px}}
+</style>
+</head>
+<body>
+
+<div class="card-wrap">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="logo-wrap">
+      <div style="display:flex;align-items:flex-end;gap:5px;white-space:nowrap">
+        <span style="font-family:'Inter',Helvetica,sans-serif;font-size:1.6rem;font-weight:700;color:#E5E4E2;letter-spacing:-0.5px;line-height:1">bruni media</span>
+        <span style="width:6px;height:6px;border-radius:50%;background:#D4AF37;display:block;flex-shrink:0;margin-bottom:4px"></span>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;margin-top:6px">
+        <span style="width:30px;height:2px;background:#D4AF37;display:block"></span>
+        <span style="font-size:.5rem;letter-spacing:2.5px;text-transform:uppercase;color:#D4AF37;white-space:nowrap;font-family:'Inter',sans-serif">Performance Branding Agency</span>
+      </div>
+    </div>
+    <h1 class="hero-name">Leo Bruni</h1>
+    <p class="hero-title">Founder · Performance Director</p>
+    <div class="hero-company">bruni media</div>
+  </div>
+
+  <!-- NFC BADGE -->
+  <div style="display:flex;justify-content:center;margin-bottom:4px">
+    <div class="nfc-badge reveal">
+      <span class="nfc-dot"></span>
+      NFC · Digital Business Card
+    </div>
+  </div>
+
+  <!-- AVAILABILITY -->
+  <div style="display:flex;justify-content:center;margin-bottom:8px">
+    <div class="avail-badge reveal">
+      <span class="avail-dot"></span>
+      Aktuell verfügbar · 2 Plätze frei
+    </div>
+  </div>
+
+  <!-- ACTION BUTTONS -->
+  <div class="action-row reveal reveal-d1">
+    <a class="action-btn" href="tel:+49123456789">
+      <div class="action-icon">📞</div>
+      <span class="action-label">Anruf</span>
+    </a>
+    <a class="action-btn" href="mailto:kontakt@leobruni-photo.com">
+      <div class="action-icon">✉️</div>
+      <span class="action-label">E-Mail</span>
+    </a>
+    <a class="action-btn" href="https://wa.me/49123456789">
+      <div class="action-icon">💬</div>
+      <span class="action-label">WhatsApp</span>
+    </a>
+  </div>
+
+  <!-- SAVE CONTACT -->
+  <div class="save-btn-wrap reveal reveal-d2">
+    <button class="save-btn" onclick="downloadVCard()">
+      <span>＋</span> Kontakt speichern
+    </button>
+  </div>
+
+  <!-- LEAD MAGNET -->
+  <div class="lead-btn-wrap reveal reveal-d2">
+    <a class="lead-btn" href="https://bruni.media/audit" target="_blank">
+      <span>🎁</span> Kostenlosen Social Media Audit anfordern
+    </a>
+  </div>
+
+  <!-- KONTAKT -->
+  <div class="section reveal reveal-d2">
+    <div class="section-header"><span class="section-label">Kontakt</span></div>
+    <div class="section-content">
+      <ul class="contact-list">
+        <li class="contact-item" onclick="window.location='tel:+49123456789'">
+          <div class="ci-icon">📱</div>
+          <div class="contact-text"><div class="contact-label">Telefon</div><div class="contact-value">+49 123 456 789</div></div>
+          <span class="ci-arrow">›</span>
+        </li>
+        <li class="contact-item" onclick="window.location='mailto:kontakt@leobruni-photo.com'">
+          <div class="ci-icon">📧</div>
+          <div class="contact-text"><div class="contact-label">E-Mail</div><div class="contact-value">kontakt@leobruni-photo.com</div></div>
+          <span class="ci-arrow">›</span>
+        </li>
+        <li class="contact-item" onclick="window.open('https://bruni.media','_blank')">
+          <div class="ci-icon">🌐</div>
+          <div class="contact-text"><div class="contact-label">Website</div><div class="contact-value">bruni.media</div></div>
+          <span class="ci-arrow">›</span>
+        </li>
+        <li class="contact-item" onclick="copyText('Hamburg, Deutschland')">
+          <div class="ci-icon">📍</div>
+          <div class="contact-text"><div class="contact-label">Standort</div><div class="contact-value">Hamburg, Deutschland</div></div>
+          <span class="ci-arrow">›</span>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- STATS -->
+  <div class="section reveal reveal-d3" style="overflow:hidden">
+    <div class="stats-row">
+      <div class="stat-cell"><div class="stat-num">2000+</div><div class="stat-lbl">Clients</div></div>
+      <div class="stat-cell" style="border-left:1px solid var(--border);border-right:1px solid var(--border)"><div class="stat-num">2.4B+</div><div class="stat-lbl">Impressions</div></div>
+      <div class="stat-cell"><div class="stat-num">€12M+</div><div class="stat-lbl">Revenue</div></div>
+    </div>
+  </div>
+
+  <!-- ÜBER MICH -->
+  <div class="section reveal reveal-d3">
+    <div class="section-header"><span class="section-label">Über mich</span></div>
+    <div class="section-content">
+      <p class="bio-text">Founder von bruni media. Ich helfe Premium-Brands, durch datengetriebene Social Media Strategien und scroll-stopping Content zu skalieren — von 0 auf Empire.</p>
+      <div class="bio-tags">
+        <span class="bio-tag">TikTok Ads</span>
+        <span class="bio-tag">Meta Ads</span>
+        <span class="bio-tag">Content Strategy</span>
+        <span class="bio-tag">Brand Building</span>
+        <span class="bio-tag">Performance Marketing</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- LEISTUNGEN -->
+  <div class="section reveal reveal-d3">
+    <div class="section-header"><span class="section-label">Leistungen</span></div>
+    <div class="section-content" style="padding:14px">
+      <div class="services-accordion">
+        <div class="acc-item open">
+          <button class="acc-toggle" onclick="toggleAcc(this)">
+            <div class="acc-toggle-left"><div class="acc-icon">🎯</div><div><div class="acc-title">Strategie & Beratung</div><div class="acc-count">5 Leistungen</div></div></div>
+            <span class="acc-arrow">›</span>
+          </button>
+          <div class="acc-body"><ul class="service-list-inner">
+            <li class="service-item"><span class="service-dot"></span><span class="service-name">Social Media Strategie & Konzeption</span></li>
+            <li class="service-item"><span class="service-dot"></span><span class="service-name">Brand Positionierung & Identity</span></li>
+            <li class="service-item"><span class="service-dot"></span><span class="service-name">Zielgruppen- & Wettbewerbsanalyse</span></li>
+            <li class="service-item"><span class="service-dot"></span><span class="service-name">Content-Strategie & Redaktionsplan</span></li>
+            <li class="service-item"><span class="service-dot"></span><span class="service-name">Kanal-Audit & Optimierung</span></li>
+          </ul></div>
+        </div>
+        <div class="acc-item">
+          <button class="acc-toggle" onclick="toggleAcc(this)">
+            <div class="acc-toggle-left"><div class="acc-icon">🎬</div><div><div class="acc-title">Content Creation</div><div class="acc-count">6 Leistungen</div></div></div>
+            <span class="acc-arrow">›</span>
+          </button>
+          <div class="acc-body"><ul class="service-list-inner">
+            <li class="service-item"><span class="service-dot"></span><span class="service-name">Video-Produktion (TikTok, Reels, Stories)</span></li>
+            <li class="service-item"><span class="service-dot"></span><span class="service-name">Foto-Produktion & Bildbearbeitung</span></li>
+            <li class="service-item"><span class="service-dot"></span><span class="service-name">Grafik-Design & Motion Graphics</span></li>
+            <li class="service-item"><span class="service-dot"></span><span class="service-name">Copywriting & Caption-Texte</span></li>
+            <li class="service-item"><span class="service-dot"></span><span class="service-name">UGC — User Generated Content</span></li>
+            <li class="service-item"><span class="service-dot"></span><span class="service-name">Podcast- & Audio-Content</span></li>
+          </ul></div>
+        </div>
+        <div class="acc-item">
+          <button class="acc-toggle" onclick="toggleAcc(this)">
+            <div class="acc-toggle-left"><div class="acc-icon">📈</div><div><div class="acc-title">Paid Advertising</div><div class="acc-count">7 Leistungen</div></div></div>
+            <span class="acc-arrow">›</span>
+          </button>
+          <div class="acc-body"><ul class="service-list-inner">
+            <li class="service-item"><span class="service-dot"></span><span class="service-name">Meta Ads (Facebook & Instagram)</span></li>
+            <li class="service-item"><span class="service-dot"></span><span class="service-name">TikTok Ads & Spark Ads</span></li>
+            <li class="service-item"><span class="service-dot"></span><span class="service-name">Google Ads & YouTube Ads</span></li>
+            <li class="service-item"><span class="service-dot"></span><span class="service-name">LinkedIn Ads & XING Ads</span></li>
+            <li class="service-item"><span class="service-dot"></span><span class="service-name">Pinterest Ads</span></li>
+            <li class="service-item"><span class="service-dot"></span><span class="service-name">Retargeting & Lookalike Audiences</span></li>
+            <li class="service-item"><span class="service-dot"></span><span class="service-name">A/B-Testing & Creatives-Optimierung</span></li>
+          </ul></div>
+        </div>
+        <div class="acc-item">
+          <button class="acc-toggle" onclick="toggleAcc(this)">
+            <div class="acc-toggle-left"><div class="acc-icon">🤝</div><div><div class="acc-title">Community & Wachstum</div><div class="acc-count">5 Leistungen</div></div></div>
+            <span class="acc-arrow">›</span>
+          </button>
+          <div class="acc-body"><ul class="service-list-inner">
+            <li class="service-item"><span class="service-dot"></span><span class="service-name">Community Management & Moderation</span></li>
+            <li class="service-item"><span class="service-dot"></span><span class="service-name">Influencer Marketing & Kooperationen</span></li>
+            <li class="service-item"><span class="service-dot"></span><span class="service-name">Hashtag-Strategie & Social SEO</span></li>
+            <li class="service-item"><span class="service-dot"></span><span class="service-name">Organisches Follower-Wachstum</span></li>
+            <li class="service-item"><span class="service-dot"></span><span class="service-name">Giveaways & Kampagnen-Aktionen</span></li>
+          </ul></div>
+        </div>
+        <div class="acc-item">
+          <button class="acc-toggle" onclick="toggleAcc(this)">
+            <div class="acc-toggle-left"><div class="acc-icon">📊</div><div><div class="acc-title">Analytics & Reporting</div><div class="acc-count">4 Leistungen</div></div></div>
+            <span class="acc-arrow">›</span>
+          </button>
+          <div class="acc-body"><ul class="service-list-inner">
+            <li class="service-item"><span class="service-dot"></span><span class="service-name">KPI-Tracking & Performance-Dashboard</span></li>
+            <li class="service-item"><span class="service-dot"></span><span class="service-name">Monatliches Reporting & Insights</span></li>
+            <li class="service-item"><span class="service-dot"></span><span class="service-name">Conversion-Tracking & Pixel-Setup</span></li>
+            <li class="service-item"><span class="service-dot"></span><span class="service-name">ROI-Analyse & Budget-Optimierung</span></li>
+          </ul></div>
+        </div>
+        <div class="acc-item">
+          <button class="acc-toggle" onclick="toggleAcc(this)">
+            <div class="acc-toggle-left"><div class="acc-icon">⚙️</div><div><div class="acc-title">Tech & Funnels</div><div class="acc-count">5 Leistungen</div></div></div>
+            <span class="acc-arrow">›</span>
+          </button>
+          <div class="acc-body"><ul class="service-list-inner">
+            <li class="service-item"><span class="service-dot"></span><span class="service-name">Landing Pages & Sales Funnels</span></li>
+            <li class="service-item"><span class="service-dot"></span><span class="service-name">E-Mail Marketing & Automation</span></li>
+            <li class="service-item"><span class="service-dot"></span><span class="service-name">Instagram & TikTok Shop-Integration</span></li>
+            <li class="service-item"><span class="service-dot"></span><span class="service-name">CRM- & Tool-Integration</span></li>
+            <li class="service-item"><span class="service-dot"></span><span class="service-name">Digitale Visitenkarte & Micro-Sites</span></li>
+          </ul></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SOCIAL MEDIA -->
+  <div class="section reveal reveal-d4">
+    <div class="section-header"><span class="section-label">Social Media</span></div>
+    <div class="section-content">
+      <div class="social-grid">
+        <a class="social-btn" href="https://instagram.com/brunimedia" target="_blank"><div class="social-icon si-ig">📸</div><div class="social-info"><div class="social-platform">Instagram</div><div class="social-handle">@brunimedia</div></div></a>
+        <a class="social-btn" href="https://tiktok.com/@brunimedia" target="_blank"><div class="social-icon si-tiktok">♪</div><div class="social-info"><div class="social-platform">TikTok</div><div class="social-handle">@brunimedia</div></div></a>
+        <a class="social-btn" href="https://linkedin.com/in/leobruni" target="_blank"><div class="social-icon si-li">in</div><div class="social-info"><div class="social-platform">LinkedIn</div><div class="social-handle">Leo Bruni</div></div></a>
+        <a class="social-btn" href="https://youtube.com/@brunimedia" target="_blank"><div class="social-icon si-yt">▶</div><div class="social-info"><div class="social-platform">YouTube</div><div class="social-handle">Bruni.Media</div></div></a>
+        <a class="social-btn" href="https://www.xing.com/profile/leobruni" target="_blank"><div class="social-icon si-xing" style="font-weight:700;font-size:.75rem;color:#fff">XING</div><div class="social-info"><div class="social-platform">Xing</div><div class="social-handle">Leo Bruni</div></div></a>
+        <a class="social-btn" href="https://vimeo.com/brunimedia" target="_blank"><div class="social-icon si-vimeo" style="font-size:.75rem;font-weight:700;color:#fff">Vimeo</div><div class="social-info"><div class="social-platform">Vimeo</div><div class="social-handle">Bruni.Media</div></div></a>
+        <a class="social-btn" href="https://pinterest.com/brunimedia" target="_blank"><div class="social-icon si-pinterest" style="font-size:1rem;color:#fff;font-weight:700">P</div><div class="social-info"><div class="social-platform">Pinterest</div><div class="social-handle">@brunimedia</div></div></a>
+        <a class="social-btn" href="https://threads.net/@brunimedia" target="_blank"><div class="social-icon si-threads" style="font-size:.9rem;color:#fff;font-weight:700">@</div><div class="social-info"><div class="social-platform">Threads</div><div class="social-handle">@brunimedia</div></div></a>
+        <a class="social-btn" href="https://behance.net/brunimedia" target="_blank"><div class="social-icon si-behance" style="font-size:.65rem;font-weight:700;color:#fff">Bē</div><div class="social-info"><div class="social-platform">Behance</div><div class="social-handle">Bruni.Media</div></div></a>
+        <a class="social-btn" href="https://discord.gg/brunimedia" target="_blank"><div class="social-icon si-discord" style="font-size:.72rem;font-weight:700;color:#fff">⚔️</div><div class="social-info"><div class="social-platform">Discord</div><div class="social-handle">Bruni.Media</div></div></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- PORTFOLIO -->
+  <div class="section reveal reveal-d4">
+    <div class="section-header"><span class="section-label">Portfolio</span><a href="https://bruni.media/work" target="_blank" style="font-size:.72rem;color:var(--gold);font-weight:500">Alle ansehen ›</a></div>
+    <div class="section-content" style="padding:14px">
+      <div class="portfolio-grid">
+        <div class="portfolio-item"><div class="portfolio-placeholder" style="display:flex"><div class="pp-icon">🎬</div><span>Case 01</span></div><div class="port-overlay"><span class="port-overlay-text">VELOUR Berlin</span></div></div>
+        <div class="portfolio-item"><div class="portfolio-placeholder" style="display:flex"><div class="pp-icon">📱</div><span>Case 02</span></div><div class="port-overlay"><span class="port-overlay-text">APEX Fitness</span></div></div>
+        <div class="portfolio-item"><div class="portfolio-placeholder" style="display:flex"><div class="pp-icon">🚀</div><span>Case 03</span></div><div class="port-overlay"><span class="port-overlay-text">CloudFlow</span></div></div>
+        <div class="portfolio-item"><div class="portfolio-placeholder" style="display:flex"><div class="pp-icon">✨</div><span>Case 04</span></div><div class="port-overlay"><span class="port-overlay-text">NaturaFoods</span></div></div>
+        <div class="portfolio-item"><div class="portfolio-placeholder" style="display:flex"><div class="pp-icon">💼</div><span>Case 05</span></div><div class="port-overlay"><span class="port-overlay-text">TechVenture</span></div></div>
+        <div class="portfolio-item" onclick="window.open('https://bruni.media/work','_blank')"><div class="portfolio-placeholder" style="display:flex;background:rgba(212,175,55,.06);border:1px dashed rgba(212,175,55,.25)"><div class="pp-icon" style="color:var(--gold);opacity:.7">+</div><span style="color:var(--gold);opacity:.7">Mehr</span></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ZERTIFIZIERUNGEN -->
+  <div class="section reveal reveal-d4">
+    <div class="section-header"><span class="section-label">Zertifizierungen</span></div>
+    <div class="section-content">
+      <div class="badges-grid">
+        <div class="partner-badge"><span class="pb-icon">🔵</span><span>Meta Business Partner</span><span class="pb-dot"></span></div>
+        <div class="partner-badge"><span class="pb-icon">⚫</span><span>TikTok Ads Partner</span><span class="pb-dot"></span></div>
+        <div class="partner-badge"><span class="pb-icon">🟡</span><span>Google Partner</span><span class="pb-dot"></span></div>
+        <div class="partner-badge"><span class="pb-icon">🔷</span><span>LinkedIn Marketing</span><span class="pb-dot"></span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- KUNDENSTIMMEN -->
+  <div class="section reveal reveal-d4">
+    <div class="section-header"><span class="section-label">Kundenstimmen</span></div>
+    <div class="section-content">
+      <div class="testimonial-list">
+        <div class="testimonial-card">
+          <p class="testimonial-text">„bruni media hat unsere TikTok-Präsenz in 3 Monaten von 0 auf 180k Follower gebracht. Die Conversion-Rate unserer Ads stieg um 340 %."</p>
+          <div class="testimonial-author"><div class="ta-avatar">AV</div><div><div class="ta-name">Anna Vogel</div><div class="ta-role">CMO · VELOUR Berlin</div></div></div>
+        </div>
+        <div class="testimonial-card">
+          <p class="testimonial-text">„Endlich eine Agentur, die Performance und Ästhetik vereint. ROI von 8x im ersten Quartal — wir haben verlängert."</p>
+          <div class="testimonial-author"><div class="ta-avatar">MK</div><div><div class="ta-name">Markus Klein</div><div class="ta-role">Founder · APEX Fitness</div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAKETE -->
+  <div class="section reveal reveal-d4">
+    <div class="section-header"><span class="section-label">Pakete</span><a href="https://bruni.media/pricing" target="_blank" style="font-size:.72rem;color:var(--gold);font-weight:500">Details ›</a></div>
+    <div class="section-content">
+      <div class="pricing-list">
+        <div class="pricing-card" onclick="window.open('https://bruni.media/pricing','_blank')">
+          <div class="pc-left"><div class="pc-label">Starter</div><div class="pc-name">Brand Kickstart</div><div class="pc-desc">Setup · 2 Plattformen · Content-Plan</div></div>
+          <div class="pc-right"><div class="pc-price">ab €990</div><div class="pc-period">/ Monat</div></div>
+        </div>
+        <div class="pricing-card featured" onclick="window.open('https://bruni.media/pricing','_blank')">
+          <div class="pc-left"><div class="pc-popular">Beliebt</div><div class="pc-label">Growth</div><div class="pc-name">Performance Scale</div><div class="pc-desc">Ads · 4 Plattformen · Reporting</div></div>
+          <div class="pc-right"><div class="pc-price">ab €2.490</div><div class="pc-period">/ Monat</div></div>
+        </div>
+        <div class="pricing-card" onclick="window.open('https://bruni.media/pricing','_blank')">
+          <div class="pc-left"><div class="pc-label">Empire</div><div class="pc-name">Full-Service</div><div class="pc-desc">Komplett · Alle Kanäle · Dedicated Team</div></div>
+          <div class="pc-right"><div class="pc-price">ab €5.900</div><div class="pc-period">/ Monat</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BOOKING -->
+  <div class="booking-wrap reveal reveal-d4">
+    <a class="booking-btn" href="https://calendly.com/brunimedia" target="_blank">
+      <div class="booking-left"><div class="booking-icon">📅</div><div><div class="booking-text-label">Gratis Erstgespräch</div><div class="booking-text-title">Strategie-Call buchen</div></div></div>
+      <span class="booking-arrow">›</span>
+    </a>
+  </div>
+
+  <!-- WALLET -->
+  <div class="wallet-row reveal">
+    <button class="wallet-btn wallet-apple" onclick="addToAppleWallet()"> Wallet</button>
+    <button class="wallet-btn wallet-google" onclick="addToGoogleWallet()"><span style="font-weight:700;color:#4285F4">G</span>oogle Wallet</button>
+  </div>
+
+  <!-- SHARE & QR -->
+  <div class="share-row reveal">
+    <button class="share-btn" onclick="shareCard()"><span>↗</span> Teilen</button>
+    <button class="share-btn" onclick="toggleQR()"><span>⬛</span> QR-Code</button>
+    <button class="share-btn" onclick="copyLink()"><span>🔗</span> Link kopieren</button>
+  </div>
+
+  <div class="section reveal" id="qrSection" style="display:none;margin-top:8px">
+    <div class="qr-box">
+      <div class="qr-frame"><canvas id="qrCanvas"></canvas></div>
+      <div class="qr-url">bruni.media/card</div>
+      <div class="qr-note">Mit Kamera scannen · Kein App-Download nötig</div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="card-footer reveal">
+    <div class="footer-brand">bruni media</div>
+    <div class="footer-tagline">"Social Media Marketing Agency · Hamburg"</div>
+    <div class="footer-legal">
+      <a href="https://bruni.media/impressum" target="_blank">Impressum</a>
+      <a href="https://bruni.media/datenschutz" target="_blank">Datenschutz</a>
+      <a href="https://bruni.media" target="_blank">Website</a>
+    </div>
+  </div>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+'use strict';
+function showToast(msg,dur=2800){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(t._timer);t._timer=setTimeout(()=>t.classList.remove('show'),dur)}
+function copyText(txt){navigator.clipboard.writeText(txt).then(()=>showToast('📋 Kopiert: '+txt)).catch(()=>showToast('Bitte manuell kopieren'))}
+function copyLink(){copyText(window.location.href);showToast('🔗 Link kopiert!')}
+function shareCard(){if(navigator.share){navigator.share({title:'Leo Bruni · bruni media',text:'Founder & Performance Director — Social Media Marketing Agency Hamburg',url:window.location.href}).catch(()=>{})}else{copyLink()}}
+function downloadVCard(){
+  const vcard=['BEGIN:VCARD','VERSION:3.0','FN:Leo Bruni','N:Bruni;Leo;;;','ORG:bruni media','TITLE:Founder & Performance Director','TEL;TYPE=CELL:+49123456789','EMAIL;TYPE=WORK:kontakt@leobruni-photo.com','URL:https://bruni.media','ADR;TYPE=WORK:;;Hamburg;;;Deutschland','X-SOCIALPROFILE;type=instagram:brunimedia','X-SOCIALPROFILE;type=tiktok:brunimedia','X-SOCIALPROFILE;type=linkedin:leobruni','NOTE:Social Media Marketing Agency Hamburg','END:VCARD'].join('\r\n');
+  const blob=new Blob([vcard],{type:'text/vcard;charset=utf-8'});
+  const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='Leo-Bruni-bruni-media.vcf';a.click();URL.revokeObjectURL(url);showToast('✅ Kontakt gespeichert!')
+}
+function addToAppleWallet(){showToast('Apple Wallet: .pkpass wird vorbereitet…')}
+function addToGoogleWallet(){showToast('⏳ Google Wallet: Wird eingerichtet…')}
+let qrVisible=false;
+function toggleQR(){const sec=document.getElementById('qrSection');qrVisible=!qrVisible;sec.style.display=qrVisible?'block':'none';if(qrVisible){sec.classList.add('visible');drawQR()}}
+function drawQR(){const canvas=document.getElementById('qrCanvas');if(!canvas)return;const ctx=canvas.getContext('2d');const size=140;canvas.width=size;canvas.height=size;ctx.fillStyle='#252D45';ctx.fillRect(0,0,size,size);ctx.fillStyle='#D4AF37';const cells=21;const cell=size/cells;[[0,0],[cells-7,0],[0,cells-7]].forEach(([cx,cy])=>{ctx.fillRect(cx*cell,cy*cell,7*cell,7*cell);ctx.fillStyle='#252D45';ctx.fillRect((cx+1)*cell,(cy+1)*cell,5*cell,5*cell);ctx.fillStyle='#D4AF37';ctx.fillRect((cx+2)*cell,(cy+2)*cell,3*cell,3*cell)});for(let r=0;r<cells;r++){for(let c=0;c<cells;c++){if((r<8&&c<8)||(r<8&&c>12)||(r>12&&c<8))continue;if(Math.random()>.5)ctx.fillRect(c*cell+.5,r*cell+.5,cell-.5,cell-.5)}}ctx.fillStyle='rgba(37,45,69,.85)';ctx.fillRect(size/2-14,size/2-14,28,28);ctx.fillStyle='#D4AF37';ctx.font='bold 16px Inter,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('b',size/2,size/2+1)}
+function toggleAcc(btn){const item=btn.closest('.acc-item');item.classList.toggle('open',!item.classList.contains('open'))}
+const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')})},{threshold:.08});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+document.querySelectorAll('button,a').forEach(el=>{el.addEventListener('touchend',e=>{if(e.cancelable)e.preventDefault();el.click()},{passive:false})});
+</script>
+</body>
+</html>
