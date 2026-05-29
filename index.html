@@ -213,13 +213,35 @@ button{font-family:var(--font);cursor:pointer}
 .booking-text-title{font-size:.92rem;font-weight:500;color:var(--text)}
 .booking-arrow{font-size:.85rem;color:var(--gold);opacity:.7}
 
-/* WALLET & SHARE */
-.wallet-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 28px;margin:8px 0}
-.wallet-btn{display:flex;align-items:center;justify-content:center;gap:8px;padding:13px 16px;border-radius:var(--r-sm);font-size:.8rem;font-weight:600;letter-spacing:.3px;transition:all .22s var(--ease);border:none;-webkit-tap-highlight-color:transparent}
-.wallet-apple{background:#000;color:#fff;border:1px solid rgba(255,255,255,.15)}
-.wallet-apple:hover{background:#111;transform:translateY(-2px)}
-.wallet-google{background:#fff;color:#000;border:1px solid rgba(0,0,0,.12)}
-.wallet-google:hover{background:#f5f5f5;transform:translateY(-2px)}
+/* ADRESSBUCH */
+.adressbuch-wrap{padding:0 28px;margin:8px 0}
+.adressbuch-btn{
+  display:flex;align-items:center;justify-content:center;gap:12px;
+  width:100%;padding:15px 24px;
+  background:var(--bg3);
+  border:1px solid rgba(212,175,55,.3);
+  border-radius:var(--r);
+  font-family:var(--font);font-size:.88rem;font-weight:600;
+  color:var(--text);letter-spacing:.3px;
+  cursor:pointer;transition:all .25s var(--ease);
+  -webkit-tap-highlight-color:transparent;
+}
+.adressbuch-btn:hover{
+  background:rgba(212,175,55,.07);
+  border-color:var(--gold);
+  transform:translateY(-2px);
+  box-shadow:0 8px 24px rgba(212,175,55,.15);
+}
+.adressbuch-btn:hover .ab-icon{background:var(--gold-glow)}
+.ab-icon{
+  width:38px;height:38px;border-radius:10px;
+  background:var(--surface);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.1rem;flex-shrink:0;transition:background .2s;
+}
+.ab-text{display:flex;flex-direction:column;align-items:flex-start;gap:2px}
+.ab-label{font-size:.6rem;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--gold)}
+.ab-title{font-size:.9rem;font-weight:600;color:var(--text)}
 .share-row{display:flex;gap:10px;padding:0 28px;margin:8px 0}
 .share-btn{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;padding:13px;border-radius:var(--r-sm);background:var(--bg3);border:1px solid var(--border);font-size:.8rem;font-weight:500;color:var(--text-dim);transition:all .2s;-webkit-tap-highlight-color:transparent}
 .share-btn:hover{border-color:var(--border2);color:var(--text);background:var(--surface)}
@@ -555,10 +577,15 @@ button{font-family:var(--font);cursor:pointer}
     </a>
   </div>
 
-  <!-- WALLET -->
-  <div class="wallet-row reveal">
-    <button class="wallet-btn wallet-apple" onclick="addToAppleWallet()"> Wallet</button>
-    <button class="wallet-btn wallet-google" onclick="addToGoogleWallet()"><span style="font-weight:700;color:#4285F4">G</span>oogle Wallet</button>
+  <!-- ADRESSBUCH -->
+  <div class="adressbuch-wrap reveal">
+    <button class="adressbuch-btn" onclick="downloadVCard()">
+      <div class="ab-icon">👤</div>
+      <div class="ab-text">
+        <span class="ab-label">Kontakt speichern</span>
+        <span class="ab-title">Zum Adressbuch hinzufügen</span>
+      </div>
+    </button>
   </div>
 
   <!-- SHARE & QR -->
