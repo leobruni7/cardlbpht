@@ -10,10 +10,8 @@
 body{
   background:#080e1c;
   min-height:100vh;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:center;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
   font-family:'Inter',sans-serif;
   padding:40px 20px;
 }
@@ -22,20 +20,22 @@ body{
   border:1px solid rgba(212,175,55,.25);
   border-radius:28px;
   padding:44px 36px 36px;
-  max-width:380px;
-  width:100%;
+  max-width:380px;width:100%;
   text-align:center;
-  box-shadow:0 0 0 1px rgba(212,175,55,.06),0 24px 80px rgba(0,0,0,.6),0 0 120px rgba(212,175,55,.05);
+  box-shadow:0 0 0 1px rgba(212,175,55,.06),0 24px 80px rgba(0,0,0,.6);
   position:relative;
 }
-.card::before{content:'';position:absolute;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,rgba(212,175,55,.07) 0%,transparent 70%);top:-80px;left:50%;transform:translateX(-50%);pointer-events:none}
-
-/* Corner accents */
+.card::before{
+  content:'';position:absolute;
+  width:280px;height:280px;border-radius:50%;
+  background:radial-gradient(circle,rgba(212,175,55,.07) 0%,transparent 70%);
+  top:-80px;left:50%;transform:translateX(-50%);pointer-events:none;
+}
 .c{position:absolute;width:22px;height:22px}
-.c-tl{top:12px;left:12px;border-top:2px solid rgba(212,175,55,.7);border-left:2px solid rgba(212,175,55,.7);border-radius:5px 0 0 0}
-.c-tr{top:12px;right:12px;border-top:2px solid rgba(212,175,55,.7);border-right:2px solid rgba(212,175,55,.7);border-radius:0 5px 0 0}
-.c-bl{bottom:12px;left:12px;border-bottom:2px solid rgba(212,175,55,.7);border-left:2px solid rgba(212,175,55,.7);border-radius:0 0 0 5px}
-.c-br{bottom:12px;right:12px;border-bottom:2px solid rgba(212,175,55,.7);border-right:2px solid rgba(212,175,55,.7);border-radius:0 0 5px 0}
+.c-tl{top:12px;left:12px;border-top:2px solid rgba(212,175,55,.6);border-left:2px solid rgba(212,175,55,.6);border-radius:5px 0 0 0}
+.c-tr{top:12px;right:12px;border-top:2px solid rgba(212,175,55,.6);border-right:2px solid rgba(212,175,55,.6);border-radius:0 5px 0 0}
+.c-bl{bottom:12px;left:12px;border-bottom:2px solid rgba(212,175,55,.6);border-left:2px solid rgba(212,175,55,.6);border-radius:0 0 0 5px}
+.c-br{bottom:12px;right:12px;border-bottom:2px solid rgba(212,175,55,.6);border-right:2px solid rgba(212,175,55,.6);border-radius:0 0 5px 0}
 
 /* Logo */
 .logo-area{margin-bottom:28px}
@@ -46,17 +46,51 @@ body{
 .logo-line{width:26px;height:2px;background:#D4AF37}
 .logo-tag{font-size:.47rem;letter-spacing:2.5px;text-transform:uppercase;color:#D4AF37;white-space:nowrap}
 
-/* QR wrapper */
+/* QR Area */
 .qr-wrap{
   display:flex;justify-content:center;
-  padding:14px;
-  background:#0F172A;
+  padding:16px;background:#0F172A;
   border-radius:18px;
   border:1px solid rgba(212,175,55,.25);
   margin-bottom:24px;
   box-shadow:0 4px 24px rgba(0,0,0,.4),inset 0 1px 0 rgba(212,175,55,.1);
 }
-#qr-container canvas{border-radius:8px;display:block}
+.qr-frame{
+  position:relative;
+  display:inline-block;
+  border-radius:8px;
+  overflow:hidden;
+}
+.qr-frame img{
+  display:block;
+  border-radius:8px;
+}
+/* Logo overlay in der Mitte */
+.qr-logo{
+  position:absolute;
+  top:50%;left:50%;
+  transform:translate(-50%,-50%);
+  width:66px;height:66px;
+  border-radius:50%;
+  background:#0F172A;
+  border:2px solid rgba(212,175,55,.65);
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 0 0 4px #0F172A;
+}
+.qr-logo-inner{
+  display:flex;align-items:flex-end;gap:5px;
+}
+.qr-logo-b{
+  font-family:'Inter',Arial,sans-serif;
+  font-size:36px;font-weight:700;
+  color:#E5E4E2;
+  line-height:1;
+}
+.qr-logo-dot{
+  width:7px;height:7px;
+  border-radius:50%;background:#D4AF37;
+  margin-bottom:4px;flex-shrink:0;
+}
 
 /* Info */
 .qr-label{font-size:.62rem;letter-spacing:2px;text-transform:uppercase;color:rgba(212,175,55,.55);margin-bottom:7px}
@@ -72,23 +106,21 @@ body{
 
 /* Buttons */
 .btn-row{display:flex;gap:9px}
-.btn{display:flex;align-items:center;justify-content:center;gap:7px;padding:12px 18px;border-radius:12px;font-family:'Inter',sans-serif;font-size:.8rem;font-weight:600;letter-spacing:.3px;cursor:pointer;transition:all .2s;border:none}
+.btn{display:flex;align-items:center;justify-content:center;gap:7px;padding:12px 18px;border-radius:12px;font-family:'Inter',sans-serif;font-size:.8rem;font-weight:600;letter-spacing:.3px;cursor:pointer;transition:all .2s;border:none;text-decoration:none}
 .btn-gold{background:linear-gradient(135deg,#B8962C,#D4AF37,#E4C96A);color:#0a0a0a;flex:1}
 .btn-gold:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(212,175,55,.28)}
 .btn-outline{background:transparent;border:1px solid rgba(212,175,55,.3);color:#D4AF37;min-width:48px}
 .btn-outline:hover{background:rgba(212,175,55,.08);transform:translateY(-2px)}
-
 .footer-txt{margin-top:24px;font-size:.58rem;letter-spacing:1.5px;text-transform:uppercase;color:rgba(229,228,226,.18)}
 </style>
 </head>
 <body>
 
 <div class="card">
-  <span class="c c-tl"></span>
-  <span class="c c-tr"></span>
-  <span class="c c-bl"></span>
-  <span class="c c-br"></span>
+  <span class="c c-tl"></span><span class="c c-tr"></span>
+  <span class="c c-bl"></span><span class="c c-br"></span>
 
+  <!-- LOGO -->
   <div class="logo-area">
     <div class="logo-wordmark">
       <span class="logo-text">bruni media</span>
@@ -100,108 +132,88 @@ body{
     </div>
   </div>
 
+  <!-- QR CODE -->
   <div class="qr-wrap">
-    <div id="qr-container"></div>
+    <div class="qr-frame" id="qrFrame">
+      <img id="qrImg"
+           src="https://api.qrserver.com/v1/create-qr-code/?size=280x280&data=https%3A%2F%2Fleobruni7.github.io%2Fcardlbpht&color=D4AF37&bgcolor=0F172A&qzone=2&format=png"
+           width="280" height="280" alt="QR Code">
+      <div class="qr-logo">
+        <div class="qr-logo-inner">
+          <span class="qr-logo-b">b</span>
+          <span class="qr-logo-dot"></span>
+        </div>
+      </div>
+    </div>
   </div>
 
+  <!-- INFO -->
   <div class="qr-label">Digitale Visitenkarte</div>
   <div class="qr-name">Leo Bruni</div>
   <div class="qr-role">Founder · Performance Director</div>
   <div class="divider"></div>
   <div class="qr-url">leobruni7.github.io/cardlbpht</div>
 
+  <!-- GRÖSSE -->
   <div class="size-row">
-    <button class="sz" onclick="buildQR(180)">S</button>
-    <button class="sz active" onclick="buildQR(260)">M</button>
-    <button class="sz" onclick="buildQR(320)">L</button>
-    <button class="sz" onclick="buildQR(400)">XL</button>
+    <button class="sz" onclick="setSize(180)">S</button>
+    <button class="sz active" onclick="setSize(280)">M</button>
+    <button class="sz" onclick="setSize(340)">L</button>
+    <button class="sz" onclick="setSize(400)">XL</button>
   </div>
 
+  <!-- BUTTONS -->
   <div class="btn-row">
-    <button class="btn btn-gold" onclick="downloadQR()">↓ QR Code herunterladen</button>
+    <a class="btn btn-gold"
+       id="downloadBtn"
+       href="https://api.qrserver.com/v1/create-qr-code/?size=1200x1200&data=https%3A%2F%2Fleobruni7.github.io%2Fcardlbpht&color=D4AF37&bgcolor=0F172A&qzone=3&format=png"
+       download="bruni-media-qr-1200px.png">
+      ↓ QR Code herunterladen
+    </a>
     <button class="btn btn-outline" id="copyBtn" onclick="copyURL()">🔗</button>
   </div>
 
   <div class="footer-txt">bruni media · Hamburg · 2026</div>
 </div>
 
-<script src="https://unpkg.com/qr-code-styling@1.6.0-rc.1/lib/qr-code-styling.js"></script>
 <script>
-const URL_TARGET = 'https://leobruni7.github.io/cardlbpht';
+const BASE_URL = 'https://leobruni7.github.io/cardlbpht';
+const QR_API  = 'https://api.qrserver.com/v1/create-qr-code/';
 
-const LOGO_SVG = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="50" fill="#0F172A"/><text x="38" y="70" font-family="Inter,Arial,sans-serif" font-weight="700" font-size="52" fill="#E5E4E2">b</text><circle cx="72" cy="66" r="8" fill="#D4AF37"/></svg>`)}`;
+function setSize(px) {
+  // Größen-Buttons aktualisieren
+  const map = {180:'S', 280:'M', 340:'L', 400:'XL'};
+  document.querySelectorAll('.sz').forEach(b =>
+    b.classList.toggle('active', b.textContent === map[px])
+  );
 
-let qrCode = null;
-let currentSize = 260;
+  // QR Bild aktualisieren
+  const img = document.getElementById('qrImg');
+  img.width  = px;
+  img.height = px;
+  img.src = `${QR_API}?size=${px}x${px}&data=${encodeURIComponent(BASE_URL)}&color=D4AF37&bgcolor=0F172A&qzone=2&format=png`;
 
-function buildQR(size){
-  currentSize = size || currentSize;
-  document.querySelectorAll('.sz').forEach(b=>b.classList.remove('active'));
-  const map={180:'S',260:'M',320:'L',400:'XL'};
-  document.querySelectorAll('.sz').forEach(b=>{if(b.textContent===map[currentSize])b.classList.add('active')});
-
-  const container = document.getElementById('qr-container');
-  container.innerHTML = '';
-
-  qrCode = new QRCodeStyling({
-    width: currentSize,
-    height: currentSize,
-    type: 'canvas',
-    data: URL_TARGET,
-    image: LOGO_SVG,
-    qrOptions:{errorCorrectionLevel:'H'},
-    imageOptions:{
-      hideBackgroundDots: true,
-      imageSize: 0.32,
-      margin: 6,
-      crossOrigin: 'anonymous'
-    },
-    dotsOptions:{
-      color: '#D4AF37',
-      type: 'rounded'
-    },
-    backgroundOptions:{
-      color: '#0F172A'
-    },
-    cornersSquareOptions:{
-      color: '#D4AF37',
-      type: 'extra-rounded'
-    },
-    cornersDotOptions:{
-      color: '#E4C96A',
-      type: 'dot'
-    }
-  });
-
-  qrCode.append(container);
+  // Logo-Overlay Größe anpassen
+  const logo = document.querySelector('.qr-logo');
+  const logoSize = Math.round(px * 0.235);
+  logo.style.width  = logoSize + 'px';
+  logo.style.height = logoSize + 'px';
+  const bText = logo.querySelector('.qr-logo-b');
+  bText.style.fontSize = Math.round(logoSize * 0.56) + 'px';
+  const dotEl = logo.querySelector('.qr-logo-dot');
+  const dotSize = Math.round(logoSize * 0.11);
+  dotEl.style.width  = dotSize + 'px';
+  dotEl.style.height = dotSize + 'px';
+  dotEl.style.marginBottom = Math.round(logoSize * 0.06) + 'px';
 }
 
-function downloadQR(){
-  const hiRes = new QRCodeStyling({
-    width: 1200,
-    height: 1200,
-    type: 'canvas',
-    data: URL_TARGET,
-    image: LOGO_SVG,
-    qrOptions:{errorCorrectionLevel:'H'},
-    imageOptions:{hideBackgroundDots:true,imageSize:0.28,margin:14,crossOrigin:'anonymous'},
-    dotsOptions:{color:'#D4AF37',type:'rounded'},
-    backgroundOptions:{color:'#0F172A'},
-    cornersSquareOptions:{color:'#D4AF37',type:'extra-rounded'},
-    cornersDotOptions:{color:'#E4C96A',type:'dot'}
-  });
-  hiRes.download({name:'bruni-media-qr-1200px',extension:'png'});
-}
-
-function copyURL(){
-  navigator.clipboard.writeText(URL_TARGET).then(()=>{
-    const b=document.getElementById('copyBtn');
-    b.textContent='✓';
-    setTimeout(()=>b.textContent='🔗',2000);
+function copyURL() {
+  navigator.clipboard.writeText(BASE_URL).then(() => {
+    const b = document.getElementById('copyBtn');
+    b.textContent = '✓';
+    setTimeout(() => b.textContent = '🔗', 2000);
   });
 }
-
-buildQR(260);
 </script>
 </body>
 </html>
